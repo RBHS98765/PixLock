@@ -1,0 +1,59 @@
+{
+  "name": "PixLockUser",
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string",
+      "description": "Unique username chosen by the user"
+    },
+    "password_hash": {
+      "type": "string",
+      "description": "SHA-256 hashed text password"
+    },
+    "graphical_password": {
+      "type": "array",
+      "description": "Array of 3 image+POI combos",
+      "items": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string"
+          },
+          "poi_x": {
+            "type": "number"
+          },
+          "poi_y": {
+            "type": "number"
+          },
+          "image_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "security_question": {
+      "type": "string",
+      "description": "Security question chosen during registration"
+    },
+    "security_answer": {
+      "type": "string",
+      "description": "Answer to the security question (stored lowercase)"
+    },
+    "login_attempts": {
+      "type": "number",
+      "default": 0,
+      "description": "Failed login attempts counter"
+    },
+    "locked_until": {
+      "type": "string",
+      "description": "ISO timestamp until account is locked"
+    },
+    "is_registered": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "username"
+  ]
+}

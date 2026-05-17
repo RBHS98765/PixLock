@@ -1,0 +1,36 @@
+{
+  "name": "SecurityEvent",
+  "type": "object",
+  "properties": {
+    "username": {
+      "type": "string",
+      "description": "Username of the account the event belongs to"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "login_success",
+        "login_failed",
+        "password_reset",
+        "account_locked"
+      ],
+      "description": "Type of security event"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "Browser/device user agent string"
+    },
+    "ip_hint": {
+      "type": "string",
+      "description": "Partial IP or location hint"
+    },
+    "details": {
+      "type": "string",
+      "description": "Additional event details"
+    }
+  },
+  "required": [
+    "username",
+    "event_type"
+  ]
+}
